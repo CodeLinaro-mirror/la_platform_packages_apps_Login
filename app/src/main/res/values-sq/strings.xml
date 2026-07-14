@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~       http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+   -->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="start_guest_session_button_label" msgid="5175840490694534859">"Përdor si vizitor"</string>
+    <string name="add_persona_button_label" msgid="601765124808865771">"Shto përdorues"</string>
+    <string name="persona_content_description" msgid="8976896492790158915">"Përdorues"</string>
+    <string name="accessibility_button_description" msgid="3871041042365650644">"Qasshmëria"</string>
+    <string name="new_user_name" msgid="3783795410139507588">"Përdorues i ri"</string>
+</resources>

@@ -1,0 +1,149 @@
+// Copyright 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+    default_team: "trendy_team_desktop_users_and_accounts",
+}
+
+// Resource files from the login app. Moved into a separate library so it can be shared with the
+// test app(s) as well.
+android_library {
+    name: "AospLogin-resources",
+    manifest: "AndroidManifest-res.xml",
+
+    resource_dirs: [
+        "res",
+    ],
+}
+
+// All source files for the login app. Moved into a separate library so other targets (e.g.
+// Login-testutils) can depend on it.
+android_library {
+    name: "AospLogin-core",
+    manifest: "AndroidManifest.xml",
+
+    srcs: [
+        "java/**/*.kt",
+    ],
+
+    resource_dirs: [], // See "AospLogin-resources"
+
+    flags_packages: [
+        "uilatencystats_flags",
+    ],
+
+    // Required by kotlinx_serialization_core
+    kotlin_plugins: [
+        "kotlin-serialize-compiler-plugin",
+    ],
+
+    static_libs: [
+        "AospLogin-resources",
+
+        // Jetpack Compose.
+        "androidx.compose.runtime_runtime",
+        "androidx.activity_activity-compose",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.material3_material3",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-tooling",
+        "androidx.hilt_hilt-navigation-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-compose",
+        "androidx.navigation_navigation-compose",
+
+        // Kotlin serialization.
+        "kotlinx_serialization_core",
+
+        // Kotlin coroutines.
+        "kotlinx-coroutines-core",
+        "kotlinx-coroutines-android",
+
+        // Dependency injection.
+        "hilt_android",
+
+        // PlatformTheme.
+        "PlatformComposeCore",
+
+        // UiLatencyStats flags
+        "uilatencystats_flags_core_java_lib",
+
+        // SysUI utility
+        "com.android.systemui.common.shared.colors_api",
+    ],
+}
+
+// Debug build of the login app.
+android_app {
+    name: "AospLoginDebug",
+
+    certificate: "platform",
+    platform_apis: true,
+
+    // Installs the app in the system_ext partition. If you change the install
+    // location, update the `privapp-permissions-AospLogin` module to match.
+    system_ext_specific: true,
+    privileged: true,
+
+    manifest: "AndroidManifest.xml",
+
+    resource_dirs: [], // See "AospLogin-resources" added via "AospLogin-core"
+
+    static_libs: [
+        "AospLogin-core",
+    ],
+}
+
+// Release build of the login app.
+android_app {
+    name: "AospLogin",
+
+    certificate: "platform",
+    platform_apis: true,
+
+    // Installs the app in the system_ext partition. If you change the install
+    // location, update the `privapp-permissions-AospLogin` module to match.
+    system_ext_specific: true,
+    privileged: true,
+    required: [
+        "privapp-permissions-AospLogin",
+    ],
+
+    manifest: "AndroidManifest.xml",
+
+    resource_dirs: [], // See "AospLogin-resources" added via "AospLogin-core"
+
+    static_libs: [
+        "AospLogin-core",
+    ],
+
+    optimize: {
+        enabled: true,
+        optimize: true,
+        obfuscate: true,
+        shrink: true,
+        shrink_resources: true,
+        proguard_flags_files: ["proguard.flags"],
+    },
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-AospLogin",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "com.android.login.xml",
+    filename_from_src: true,
+}

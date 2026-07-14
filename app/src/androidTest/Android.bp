@@ -1,0 +1,60 @@
+// Copyright 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+    default_team: "trendy_team_desktop_users_and_accounts",
+}
+
+// Test app which runs instrumentation tests for the login app.
+android_test {
+    name: "AospLoginUiTests",
+    instrumentation_for: "AospLogin",
+
+    certificate: "platform",
+    platform_apis: true,
+
+    test_suites: ["device-tests"],
+    test_config: "AndroidTest.xml",
+
+    manifest: "AndroidManifest.xml",
+
+    srcs: [
+        "java/**/*.kt",
+    ],
+
+    static_libs: [
+        "AospLogin-core",
+        "AospLogin-testutils",
+
+        // Jetpack Compose.
+        "androidx.compose.runtime_runtime",
+        "androidx.activity_activity-compose",
+        "androidx.compose.material3_material3",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-tooling",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-compose",
+
+        // Test libraries.
+        "flag-junit",
+        "androidx.compose.ui_ui-test-junit4",
+        "androidx.compose.ui_ui-test-manifest",
+        "androidx.test.core",
+        "androidx.test.runner",
+        "androidx.test.ext.junit",
+        "androidx.test.ext.truth",
+    ],
+}
