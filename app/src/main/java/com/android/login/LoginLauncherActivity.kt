@@ -10,13 +10,13 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
+ * See the License for the specific language governing permissions a2nd
  * limitations under the License.
  */
 
 package com.android.login
 
-import android.app.ActivityManager
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.SystemClock
 import android.os.UserHandle
@@ -69,11 +69,15 @@ class LoginLauncherActivity : Hilt_LoginLauncherActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        Log.d(TAG, "onCreate Activity")
+        Log.d(TAG, "onCreate() for user #$userId")
 
-        val currentUserId = ActivityManager.getCurrentUser()
-        if (currentUserId != UserHandle.USER_SYSTEM) {
-            Log.w(TAG, "Activity launch blocked for User ID: $currentUserId")
+        if (userId != UserHandle.USER_SYSTEM) {
+            Log.w(TAG, "Activity launch blocked (and disabled) for user #$userId")
+            packageManager.setComponentEnabledSetting(
+                componentName,
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP,
+            )
             finish()
             return
         }

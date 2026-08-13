@@ -16,12 +16,17 @@
 
 package com.android.login
 
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Process
 import android.os.UserHandle
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
@@ -67,12 +72,19 @@ class LoginLauncherActivityTest {
     }
 
     @Test
-    fun onCreate_nonSystemUser_activityIsDestroyedBeforeStarting() {
+    fun onCreate_nonSystemUser_activityIsDestroyedAndDisabled() {
         // Simulate non-system user (e.g. 10)
         simulateUser(10)
 
         ActivityScenario.launch(LoginLauncherActivity::class.java).use {
-            assertThat(it.state).isEqualTo(Lifecycle.State.DESTROYED)
+            assertWithMessage("activity state").that(it.state).isEqualTo(Lifecycle.State.DESTROYED)
         }
+
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val componentName = ComponentName(context, LoginLauncherActivity::class.java)
+        val enabledSetting = context.packageManager.getComponentEnabledSetting(componentName)
+        assertWithMessage("component enabled setting")
+            .that(enabledSetting)
+            .isEqualTo(PackageManager.COMPONENT_ENABLED_STATE_DISABLED)
     }
 }
